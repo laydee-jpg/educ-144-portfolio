@@ -3,8 +3,20 @@ import Link from "next/link";
 import { entryById } from "@/content/entries";
 import { tosAllocation, tosByType, tosDecisions, tosNote, tosRows, tosTotal } from "@/content/tos";
 import { EntrySection, PageHeader } from "@/components/entry";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Table of Specifications" };
+
+function SubHeading({ children, n }: { children: React.ReactNode; n?: string }) {
+  return (
+    <h3 className="flex items-baseline gap-3 text-[1.5rem]">
+      {n && <span className="font-mono text-sm text-accent">{n}</span>}
+      {children}
+    </h3>
+  );
+}
+
+const numCell = "num text-center font-mono text-[0.9375rem]";
 
 export default function TosPage() {
   const entry = entryById["TOS"];
@@ -12,75 +24,124 @@ export default function TosPage() {
     <div>
       <PageHeader eyebrow="G · Table of Specifications" title="Table of Specifications">
         The final blueprint for the Term 1 examination. It covers only the objectives routed to EX in the{" "}
-        <Link href="/tap" className="link link-primary">TAP</Link>, and every item number below appears in the{" "}
-        <Link href="/mock-exam" className="link link-primary">Mock Exam</Link>. Content and calculations are preserved from my final TOS.
+        <Link href="/tap" className="link-ink">TAP</Link>, and every item number below appears in the{" "}
+        <Link href="/mock-exam" className="link-ink">Mock Exam</Link>. Content and calculations are preserved from my final TOS.
       </PageHeader>
 
       <EntrySection entry={entry}>
-        <h3 className="text-xl font-bold text-plum">Step 0. Decisions</h3>
-        <div className="mt-2 overflow-x-auto rounded-2xl border border-base-300">
-          <table className="table table-sm">
-            <tbody>{tosDecisions.map(([k, v]) => <tr key={k}><th scope="row" className="w-72 bg-lavender text-plum">{k}</th><td>{v}</td></tr>)}</tbody>
-          </table>
+        <SubHeading n="Step 0">Decisions</SubHeading>
+        <dl className="mt-4 grid overflow-hidden rounded-xl border border-line sm:grid-cols-2">
+          {tosDecisions.map(([k, v]) => (
+            <div key={k} className="border-b border-line bg-white px-5 py-3.5 sm:[&:nth-child(odd)]:border-r">
+              <dt className="text-sm font-semibold text-plum">{k}</dt>
+              <dd className="mt-0.5">{v}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <div className="mt-12">
+          <SubHeading>Table of Specifications</SubHeading>
+          <p className="mt-1 text-sm text-ink-muted md:hidden">Scroll the table sideways to see every column.</p>
+          <div className="table-scroll mt-4">
+            <table className="table-academic min-w-[66rem]">
+              <caption className="sr-only">Table of Specifications, Science 5 Term 1 examination</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="w-[22rem]">Objective No., competency code and text, and ABCD objective</th>
+                  <th scope="col" className="text-center">No. of Days</th>
+                  <th scope="col" className="text-center">%</th>
+                  <th scope="col" className="text-center">No. of Items</th>
+                  <th scope="col">Type of Test</th>
+                  <th scope="col" className="text-center">Items per Type</th>
+                  <th scope="col" className="text-center">Points</th>
+                  <th scope="col">LOTS / HOTS (level)</th>
+                  <th scope="col">Specific Item No.</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tosRows.map((r, gi) =>
+                  r.lines.map((l, i) => (
+                    <tr key={r.objective + l.type} className={cn(gi % 2 === 1 && "bg-paper/70", i === r.lines.length - 1 && "[&>*]:!border-b-plum/20")}>
+                      {i === 0 && (
+                        <>
+                          <th scope="row" rowSpan={r.lines.length} className="border-r border-line font-normal">
+                            <Link href={`/tap#row-${r.objectiveId}`} className="link-ink">{r.objective}.</Link>{" "}
+                            <span className="font-medium">{r.competency}</span>
+                            <p className="mt-1.5 text-sm leading-snug text-ink-muted">{r.abcd}</p>
+                          </th>
+                          <td rowSpan={r.lines.length} className={numCell}>{r.days}</td>
+                          <td rowSpan={r.lines.length} className={numCell}>{r.percent}</td>
+                          <td rowSpan={r.lines.length} className={cn(numCell, "border-r border-line font-semibold text-plum")}>{r.items}</td>
+                        </>
+                      )}
+                      <td>{l.type}</td>
+                      <td className={numCell}>{l.items}</td>
+                      <td className={numCell}>{l.points}</td>
+                      <td className="text-sm">{l.level}</td>
+                      <td className="whitespace-nowrap font-mono text-sm">{l.itemNos}</td>
+                    </tr>
+                  )),
+                )}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">TOTAL</th>
+                  <td className={numCell}>{tosTotal.days}</td>
+                  <td className={numCell}>{tosTotal.percent}</td>
+                  <td className={numCell}>{tosTotal.items}</td>
+                  <td>{tosTotal.types}</td>
+                  <td className={numCell}>{tosTotal.itemsPerType}</td>
+                  <td className={numCell}>{tosTotal.points}</td>
+                  <td className="text-sm">{tosTotal.levels}</td>
+                  <td className="font-mono text-sm">{tosTotal.itemNos}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p className="mt-3 max-w-prose text-sm text-ink-muted">{tosNote}</p>
         </div>
 
-        <h3 className="mt-8 text-xl font-bold text-plum">Table of Specifications</h3>
-        <div className="mt-2 overflow-x-auto rounded-2xl border border-base-300">
-          <table className="table table-sm min-w-[60rem]">
-            <caption className="sr-only">Table of Specifications, Science 5 Term 1 examination</caption>
-            <thead className="bg-plum text-white">
-              <tr>
-                <th scope="col" className="w-80">Objective No., competency code and text, and ABCD objective</th>
-                <th scope="col">No. of Days</th><th scope="col">%</th><th scope="col">No. of Items</th>
-                <th scope="col">Type of Test</th><th scope="col">Items per Type</th><th scope="col">Points</th>
-                <th scope="col">LOTS / HOTS (level)</th><th scope="col">Specific Item No.</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tosRows.map((r) =>
-                r.lines.map((l, i) => (
-                  <tr key={r.objective + l.type} className="align-top">
-                    {i === 0 && (
-                      <>
-                        <th scope="row" rowSpan={r.lines.length} className="bg-white font-normal">
-                          <Link href={`/tap#row-${r.objectiveId}`} className="font-bold text-plum hover:underline">{r.objective}.</Link> {r.competency}
-                          <p className="mt-1 text-xs text-ink-muted">{r.abcd}</p>
-                        </th>
-                        <td rowSpan={r.lines.length}>{r.days}</td>
-                        <td rowSpan={r.lines.length}>{r.percent}</td>
-                        <td rowSpan={r.lines.length}>{r.items}</td>
-                      </>
-                    )}
-                    <td>{l.type}</td><td>{l.items}</td><td>{l.points}</td><td>{l.level}</td><td className="whitespace-nowrap">{l.itemNos}</td>
+        <div className="mt-12 grid gap-10 lg:grid-cols-2">
+          <div>
+            <SubHeading>How the items were allocated</SubHeading>
+            <div className="mt-3 max-w-prose space-y-3 leading-relaxed">
+              {tosAllocation.map((p) => <p key={p}>{p}</p>)}
+            </div>
+          </div>
+          <div>
+            <SubHeading>Summary by test type</SubHeading>
+            <div className="table-scroll mt-4">
+              <table className="table-academic min-w-[30rem]">
+                <thead>
+                  <tr>
+                    {["Part and test type", "Item numbers", "No. of items", "Points per item", "Total points"].map((h, i) => (
+                      <th scope="col" key={h} className={i > 1 ? "text-center" : undefined}>{h}</th>
+                    ))}
                   </tr>
-                )),
-              )}
-              <tr className="bg-lavender font-bold text-plum">
-                <th scope="row">TOTAL</th><td>{tosTotal.days}</td><td>{tosTotal.percent}</td><td>{tosTotal.items}</td>
-                <td>{tosTotal.types}</td><td>{tosTotal.itemsPerType}</td><td>{tosTotal.points}</td><td>{tosTotal.levels}</td><td>{tosTotal.itemNos}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="mt-2 text-sm text-ink-muted">{tosNote}</p>
-
-        <h3 className="mt-8 text-xl font-bold text-plum">How the items were allocated</h3>
-        {tosAllocation.map((p) => <p key={p} className="mt-2">{p}</p>)}
-
-        <h3 className="mt-8 text-xl font-bold text-plum">Summary by test type</h3>
-        <div className="mt-2 overflow-x-auto rounded-2xl border border-base-300">
-          <table className="table table-sm">
-            <thead className="bg-lavender text-plum"><tr>{["Part and test type", "Item numbers", "No. of items", "Points per item", "Total points"].map((h) => <th scope="col" key={h}>{h}</th>)}</tr></thead>
-            <tbody>{tosByType.map((r) => <tr key={r[0]} className={r[0] === "TOTAL" ? "font-bold" : ""}>{r.map((c, i) => (i === 0 ? <th scope="row" key={i}>{c}</th> : <td key={i}>{c}</td>))}</tr>)}</tbody>
-          </table>
+                </thead>
+                <tbody>
+                  {tosByType.filter((r) => r[0] !== "TOTAL").map((r) => (
+                    <tr key={r[0]}>{r.map((c, i) => (i === 0 ? <th scope="row" key={i}>{c}</th> : <td key={i} className={i > 1 ? numCell : "font-mono text-sm"}>{c}</td>))}</tr>
+                  ))}
+                </tbody>
+                {tosByType.filter((r) => r[0] === "TOTAL").map((r) => (
+                  <tfoot key="total">
+                    <tr>{r.map((c, i) => (i === 0 ? <th scope="row" key={i}>{c}</th> : <td key={i} className={i > 1 ? numCell : "font-mono text-sm"}>{c}</td>))}</tr>
+                  </tfoot>
+                ))}
+              </table>
+            </div>
+          </div>
         </div>
 
-        <h3 className="mt-8 text-xl font-bold text-plum">Connection to the TAP and the mock exam</h3>
-        <p className="mt-2">
-          The TAP routes O1, O2, O3, O5 and O9 to EX, and those are exactly the five objectives in this table. The item
-          ranges in the last column are the item numbers in the mock exam, so each exam item traces back to one TAP row.
-          O4 and O7 (PT) and O6 and O8 (WW) are assessed outside the exam.
-        </p>
+        <div className="mt-12 rounded-xl bg-lavender-soft p-6">
+          <SubHeading>Connection to the TAP and the mock exam</SubHeading>
+          <p className="mt-2 max-w-prose leading-relaxed">
+            The TAP routes O1, O2, O3, O5 and O9 to EX, and those are exactly the five objectives in this table. The item
+            ranges in the last column are the item numbers in the mock exam, so each exam item traces back to one TAP row.
+            O4 and O7 (PT) and O6 and O8 (WW) are assessed outside the exam.
+          </p>
+        </div>
       </EntrySection>
     </div>
   );

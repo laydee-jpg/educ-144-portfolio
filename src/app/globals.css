@@ -4,95 +4,251 @@
   themes: portfolio --default;
 }
 
+/* ---------------------------------------------------------------------------
+   Design tokens
+   One purple-based palette, warm paper background, ink text. Every colour pair
+   used for text meets WCAG AA (4.5:1) on white and on the paper background.
+   --------------------------------------------------------------------------- */
+
 @plugin "daisyui/theme" {
   name: "portfolio";
   default: true;
   color-scheme: light;
   --color-base-100: #ffffff;
-  --color-base-200: #f7f5fc;
-  --color-base-300: #ebe6f5;
-  --color-base-content: #1f1a2e;
-  --color-primary: #5b2a86;
+  --color-base-200: #faf9f7;
+  --color-base-300: #e8e4eb;
+  --color-base-content: #25232a;
+  --color-primary: #7655a6;
   --color-primary-content: #ffffff;
-  --color-secondary: #efedff;
-  --color-secondary-content: #3b1d5c;
-  --color-accent: #6d28d9;
+  --color-secondary: #eae2f5;
+  --color-secondary-content: #4c3478;
+  --color-accent: #7655a6;
   --color-accent-content: #ffffff;
-  --color-neutral: #2d2440;
+  --color-neutral: #25232a;
   --color-neutral-content: #ffffff;
-  --color-info: #1d4ed8;
+  --color-info: #1f5f99;
   --color-info-content: #ffffff;
-  --color-success: #15803d;
+  --color-success: #1d6b44;
   --color-success-content: #ffffff;
-  --color-warning: #b45309;
+  --color-warning: #9a5408;
   --color-warning-content: #ffffff;
-  --color-error: #b91c1c;
+  --color-error: #a8322d;
   --color-error-content: #ffffff;
-  --radius-selector: 1rem;
-  --radius-field: 0.5rem;
-  --radius-box: 1rem;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.875rem;
   --border: 1px;
   --depth: 0;
   --noise: 0;
 }
 
 @theme {
-  --font-serif: var(--font-lora), Georgia, "Times New Roman", serif;
+  /* Type families */
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Route colours: validated as a categorical palette (CVD-safe, ≥3:1 on white). Always shown with a text label. */
-  --color-route-ww: #0d9488;
-  --color-route-pt: #6d28d9;
-  --color-route-ex: #c2410c;
-  --color-lavender: #efedff;
-  --color-plum: #5b2a86;
-  --color-ink-muted: #5b536b;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Brand */
+  --color-plum: #4c3478;          /* deep purple: headings, active states */
+  --color-accent: #7655a6;        /* primary purple: links, actions */
+  --color-lavender: #eae2f5;      /* selected / tinted fills */
+  --color-lavender-soft: #f5f0fa; /* quiet panels, table headers */
+  --color-paper: #faf9f7;         /* page background */
+  --color-line: #e8e4eb;          /* hairlines and borders */
+  --color-ink: #25232a;           /* body text */
+  --color-ink-muted: #625e6a;     /* secondary text (5.9:1 on white) */
+
+  /* Assessment routes. Each also has its own icon and code, so colour is never the only cue. */
+  --color-route-ww: #0f6b64;
+  --color-route-pt: #6b3fa0;
+  --color-route-ex: #a8461d;
+  --color-route-fa: #5f5a68;
+
+  /* Instructional decisions (exit tickets) */
+  --color-decide-move: #1d6b44;
+  --color-decide-regroup: #1f5f99;
+  --color-decide-reteach: #a8322d;
+  --color-decide-practice: #8a5a00;
+
+  /* Shadows, motion, widths */
+  --shadow-soft: 0 1px 2px rgb(37 35 42 / 0.04), 0 4px 16px -6px rgb(76 52 120 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(37 35 42 / 0.05), 0 12px 32px -10px rgb(76 52 120 / 0.22);
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --container-prose: 68ch;
+  --container-page: 76rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+
+@layer base {
+:root {
+  --header-h: 4.25rem;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   font-size: 1.0625rem;
   line-height: 1.7;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-feature-settings: "cv11", "ss01";
+  overflow-x: clip; /* decorative shapes never cause sideways scroll; `clip` keeps sticky headers working */
 }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: var(--font-serif);
-  letter-spacing: -0.01em;
+  color: var(--color-plum);
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h1 { line-height: 1.08; }
+h2 { line-height: 1.18; }
+h3 { line-height: 1.3; }
+
+p { text-wrap: pretty; }
+
+::selection {
+  background: var(--color-lavender);
+  color: var(--color-plum);
 }
 
 :focus-visible {
-  outline: 3px solid #6d28d9;
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline: 2.5px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
+a { text-underline-offset: 0.2em; }
+}
+
+/* ---------------------------------------------------------------------------
+   Reusable pieces
+   --------------------------------------------------------------------------- */
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+@utility num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@utility link-ink {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--color-accent) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  transition: color 0.15s, text-decoration-color 0.15s;
+  &:hover { color: var(--color-plum); text-decoration-color: currentColor; }
+}
+
+@utility surface {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+}
+
+/* Academic tables: readable size, hairline rules, tinted header, tabular numbers. */
+@utility table-academic {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  & :where(th, td) {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--color-line);
+  }
+  & :where(thead th) {
+    background: var(--color-lavender-soft);
+    color: var(--color-plum);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+    line-height: 1.35;
+    vertical-align: bottom;
+    border-bottom: 1.5px solid color-mix(in oklab, var(--color-plum) 30%, transparent);
+  }
+  & :where(tbody th) { font-weight: 600; color: var(--color-ink); }
+  & :where(tbody tr:last-child > *) { border-bottom: 0; }
+  & :where(tfoot :is(th, td)) {
+    background: var(--color-lavender-soft);
+    color: var(--color-plum);
+    font-weight: 700;
+    border-top: 1.5px solid color-mix(in oklab, var(--color-plum) 30%, transparent);
+    border-bottom: 0;
+  }
+}
+
+@utility table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.875rem;
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------------------------------------------------------------------------
+   Motion (all disabled under prefers-reduced-motion)
+   --------------------------------------------------------------------------- */
+
 .fade-in {
-  animation: fadeUp 0.5s ease-out both;
+  animation: fadeUp 0.55s var(--ease-out-soft) both;
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
 
+/* Arriving at an anchor (TAP row, entry, appendix card) briefly highlights it. */
 :target {
-  animation: highlight 1.6s ease-out;
+  animation: arrive 2s var(--ease-out-soft);
 }
 
-@keyframes highlight {
-  from { box-shadow: 0 0 0 4px #c4b5fd; }
-  to { box-shadow: 0 0 0 0 transparent; }
+@keyframes arrive {
+  0%, 30% { box-shadow: 0 0 0 3px var(--color-accent), 0 0 0 9px rgb(118 85 166 / 0.16); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+tr:target { animation: arriveRow 2.2s var(--ease-out-soft); }
+
+@keyframes arriveRow {
+  0%, 35% { background-color: var(--color-lavender); }
+  100% { background-color: transparent; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  :target { outline: 3px solid var(--color-accent); outline-offset: 4px; }
 }
 
 @media print {
+  body { background: #fff; }
   header, footer, nav, .no-print { display: none !important; }
   details, [data-state="closed"] > [role="region"] { display: block !important; }
 }

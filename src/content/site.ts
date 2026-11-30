@@ -18,6 +18,9 @@ export const portfolio = {
 export const hero =
   "Hello! I'm Laydee Graceth R. Pernito. I'm a BS Computer Science student, and EDUC 144 opened the door to a teacher's world for me. I'm used to writing programs that computers follow. This semester I learned to write plans that people grow from. This portfolio is my Grade 5 Science term, built the way I would build software: start from the requirements, test early and often, and ship something real.";
 
+// Homepage headline: taken from the author's own hero sentence ("plans that people grow from"). Edit freely.
+export const heroHeadline = { before: "Plans that people", emphasis: "grow", after: "from." };
+
 export const journey = [
   "Experiencing EDUC 144 opened my mind to how teachers actually work. The course also helped me with my undergraduate seminar and my Special Problem. As a computer science student, I never really saw myself as a good teacher, but this course showed me how I can design good plans and assessments to nurture and teach my students.",
 ];
@@ -40,16 +43,19 @@ export const beliefs = [
 export const haikuCloser =
   "My haiku says it best: Original, raw / Solving for the living world / True voice leaves a mark. I want my learners' work to be their own, to solve real problems in the living world around them, and to leave a mark in their own voice.";
 
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/introduction", label: "Introduction" },
-  { href: "/tap", label: "Term Assessment Plan" },
-  { href: "/quizzes", label: "Quizzes", group: "Assessments" },
-  { href: "/assignments", label: "Assignments & Exercises", group: "Assessments" },
-  { href: "/exit-tickets", label: "Exit Tickets", group: "Assessments" },
-  { href: "/performance-task", label: "Performance Tasks", group: "Assessments" },
-  { href: "/tos", label: "Table of Specifications" },
-  { href: "/mock-exam", label: "Mock Exam" },
-  { href: "/appendix", label: "Appendix" },
-  { href: "/ai-use", label: "AI Use Note" },
-] as const;
+// Site navigation. `letter` matches the assignment's section letters (A–J); `short` is the desktop label.
+export type NavItem = { href: string; label: string; short?: string; letter?: string; group: "Portfolio" | "Assessments" | "Examination" | "Records"; blurb: string };
+
+export const nav: NavItem[] = [
+  { href: "/", label: "Home", group: "Portfolio", blurb: "Start here." },
+  { href: "/introduction", label: "Introduction", letter: "A", group: "Portfolio", blurb: "My journey, my philosophy and how my view of assessment grew." },
+  { href: "/tap", label: "Term Assessment Plan", short: "TAP", letter: "B", group: "Portfolio", blurb: "Every objective in teaching order, linked to its assessments." },
+  { href: "/quizzes", label: "Quizzes", letter: "C", group: "Assessments", blurb: "Two ungraded checks for understanding." },
+  { href: "/assignments", label: "Assignments & Exercises", letter: "D", group: "Assessments", blurb: "Three graded written works." },
+  { href: "/exit-tickets", label: "Exit Tickets", letter: "E", group: "Assessments", blurb: "My haiku, plus six short checks with planned decisions." },
+  { href: "/performance-task", label: "Performance Tasks", letter: "F", group: "Assessments", blurb: "Two authentic tasks with analytic rubrics." },
+  { href: "/tos", label: "Table of Specifications", short: "TOS", letter: "G", group: "Examination", blurb: "The blueprint for the term exam." },
+  { href: "/mock-exam", label: "Mock Exam", letter: "H", group: "Examination", blurb: "40 items, 50 points, with key and scoring guides." },
+  { href: "/appendix", label: "Appendix", letter: "I", group: "Records", blurb: "Every output, labelled to its TAP entry." },
+  { href: "/ai-use", label: "AI Use Note", short: "AI Use", letter: "J", group: "Records", blurb: "How AI was used in preparing this portfolio." },
+];

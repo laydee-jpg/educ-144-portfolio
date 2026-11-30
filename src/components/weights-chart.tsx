@@ -4,7 +4,7 @@ import { Bar, BarChart, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } 
 
 type W = { key: string; component: string; weight: number; perTerm: string; planned: string };
 
-const colour: Record<string, string> = { WW: "#0d9488", PT: "#6d28d9", EX: "#c2410c" };
+const colour: Record<string, string> = { WW: "#0f6b64", PT: "#6b3fa0", EX: "#a8461d" };
 
 // One bar per component (one measure across three items), direct-labelled; the table beside it is the text view.
 export function WeightsChart({ data }: { data: readonly W[] }) {
@@ -14,12 +14,12 @@ export function WeightsChart({ data }: { data: readonly W[] }) {
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={[...data]} layout="vertical" margin={{ top: 4, right: 56, bottom: 4, left: 8 }} barCategoryGap={10}>
             <XAxis type="number" domain={[0, 70]} hide />
-            <YAxis type="category" dataKey="key" width={36} tickLine={false} axisLine={false} tick={{ fill: "#1f1a2e", fontWeight: 700, fontSize: 14 }} />
+            <YAxis type="category" dataKey="key" width={36} tickLine={false} axisLine={false} tick={{ fill: "#25232a", fontWeight: 700, fontSize: 14 }} />
             <Tooltip
-              cursor={{ fill: "#efedff" }}
+              cursor={{ fill: "#f5f0fa" }}
               formatter={(v) => [`${v}%`, "Weight"]}
               labelFormatter={(k) => data.find((d) => d.key === k)?.component ?? String(k)}
-              contentStyle={{ borderRadius: 12, borderColor: "#ebe6f5" }}
+              contentStyle={{ borderRadius: 12, borderColor: "#e8e4eb" }}
             />
             <Bar dataKey="weight" radius={[0, 4, 4, 0]} isAnimationActive={false}
               shape={(props: { x?: number; y?: number; width?: number; height?: number; payload?: W }) => {
@@ -27,7 +27,7 @@ export function WeightsChart({ data }: { data: readonly W[] }) {
                 return <rect x={x} y={y} width={width} height={height} rx={4} fill={colour[payload?.key ?? "WW"]} />;
               }}
             >
-              <LabelList dataKey="weight" position="right" formatter={(v) => `${v}%`} style={{ fill: "#1f1a2e", fontWeight: 700 }} />
+              <LabelList dataKey="weight" position="right" formatter={(v) => `${v}%`} style={{ fill: "#25232a", fontWeight: 700 }} />
             </Bar>
           </BarChart>
         </ResponsiveContainer>
