@@ -57,5 +57,5 @@ export const nav: NavItem[] = [
   { href: "/tos", label: "Table of Specifications", short: "TOS", letter: "G", group: "Examination", blurb: "The blueprint for the term exam." },
   { href: "/mock-exam", label: "Mock Exam", letter: "H", group: "Examination", blurb: "40 items, 50 points, with key and scoring guides." },
   { href: "/appendix", label: "Appendix", letter: "I", group: "Records", blurb: "Every output, labelled to its TAP entry." },
-  { href: "/ai-use", label: "AI Use Note", short: "AI Use", letter: "J", group: "Records", blurb: "How AI was used in preparing this portfolio." },
+  { href: "/ai-use", label: "AI Use Note", short: "AI Use", letter: "J", group: "Records", blurb: "AI Use Level 2: how AI was used in preparing this portfolio." },
 ];
