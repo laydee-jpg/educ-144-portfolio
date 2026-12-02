@@ -48,10 +48,10 @@ npm start            # serve ./out locally to test the exported site
 **Deploy (free), so the link opens for anyone:**
 
 - **Vercel or Netlify:** import the folder/repository; build command `npm run build`, output directory `out`.
-- **GitHub Pages:** build with `NEXT_PUBLIC_BASE_PATH=/<repo-name> npm run build`, then publish the `out` folder
-  (add an empty `out/.nojekyll` file).
+- **GitHub Pages (set up):** `.github/workflows/deploy-pages.yml` builds with `NEXT_PUBLIC_BASE_PATH=/<repo-name>`
+  and publishes `out` on every push to `main`. One-time: the repo must be public (free plan), and
+  Settings → Pages → Source must be "GitHub Actions". Live URL: https://laydee-jpg.github.io/educ-144-portfolio/
 
-## Still to add
+## Still to confirm
 
-- Your photo: put it in `public/images/` and set `author.photo` in `src/content/site.ts` (e.g. `/images/laydee.jpg`).
-- AI Use Note: replace the placeholder in `src/app/ai-use/page.tsx` with the official Level 2 wording and your statement.
+- AI Use Note: review the draft disclosure in `src/content/ai-use.ts`, then set `confirmed: true` to remove the draft banner.
