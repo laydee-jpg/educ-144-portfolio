@@ -37,9 +37,10 @@ export default function AiUsePage() {
             Course requirement: &ldquo;{aiUse.requirement}&rdquo; <span className="text-sm">({aiUse.requirementSource})</span>
           </p>
           {aiUse.officialDefinition ? (
-            <blockquote className="mt-4 border-l-[3px] border-accent pl-4 font-serif text-lg leading-relaxed text-plum">
-              {aiUse.officialDefinition}
-            </blockquote>
+            <figure className="mt-4 border-l-[3px] border-accent pl-4">
+              <figcaption className="text-sm font-semibold text-plum">{aiUse.officialTitle}</figcaption>
+              <blockquote className="mt-1 font-serif text-lg leading-relaxed text-plum">{aiUse.officialDefinition}</blockquote>
+            </figure>
           ) : (
             <p className="mt-4 rounded-lg border-2 border-dashed border-warning/60 bg-warning/[0.05] px-4 py-3 text-[0.9375rem]">
               <span className="font-semibold text-warning">To add: </span>

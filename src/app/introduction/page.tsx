@@ -31,7 +31,7 @@ export default function IntroductionPage() {
             <div className="max-w-56 lg:max-w-none">
               {author.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={asset(author.photo)} alt={`Portrait of ${author.name}`} className="aspect-[4/5] w-full rounded-2xl object-cover shadow-soft" />
+                <img src={asset(author.photo)} alt={`Portrait of ${author.name}`} className="aspect-[4/5] w-full rounded-2xl object-cover object-[center_30%] shadow-soft" />
               ) : (
                 <div className="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-line bg-lavender-soft text-plum" role="img" aria-label="Photo placeholder">
                   <span aria-hidden className="absolute -right-10 -top-10 h-32 w-32 rounded-full border border-accent/20" />

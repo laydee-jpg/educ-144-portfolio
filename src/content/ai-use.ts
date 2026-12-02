@@ -8,7 +8,9 @@ export const aiUse = {
   level: 2,
   requirement: "An AI Use Note is attached (Level 2).",
   requirementSource: "EDUC 144 Rubric: Term Assessment Plan and Teaching Portfolio, submission requirements",
-  officialDefinition: "", // paste the course's exact Level 2 wording here
+  // Exact Level 2 wording, supplied by the author from the course instructions on 2026-12-02.
+  officialTitle: "Level 2 – AI for Feedback",
+  officialDefinition: "AI may be used to provide feedback, organize ideas, or improve students own work.",
   tool: "Claude (Anthropic), an AI assistant",
   confirmed: false,
 
