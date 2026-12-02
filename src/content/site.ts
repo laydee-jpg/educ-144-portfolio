@@ -4,7 +4,7 @@
 export const author = {
   name: "Laydee Graceth R. Pernito",
   program: "BS Computer Science",
-  course: "EDUC 144: Assessment of Learning",
+  course: "EDUC 144: Evaluating Learning",
   photo: "/images/laydee.jpg",
 };
 
