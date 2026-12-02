@@ -54,4 +54,4 @@ npm start            # serve ./out locally to test the exported site
 
 ## Still to confirm
 
-- AI Use Note: review the draft disclosure in `src/content/ai-use.ts`, then set `confirmed: true` to remove the draft banner.
+- AI Use Note: the disclosure in `src/content/ai-use.ts` can be edited at any time.

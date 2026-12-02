@@ -12,7 +12,7 @@ export const aiUse = {
   officialTitle: "Level 2 – AI for Feedback",
   officialDefinition: "AI may be used to provide feedback, organize ideas, or improve students own work.",
   tool: "Claude (Anthropic), an AI assistant",
-  confirmed: false,
+  confirmed: true, // author asked to remove the draft banner on 2026-12-02
 
   assisted: [
     "Checking alignment across my Term Assessment Plan, Table of Specifications and mock exam, and pointing out inconsistencies for me to decide on.",
